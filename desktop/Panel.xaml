@@ -1,0 +1,73 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="AirDisk" Width="848" Height="632" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" ResizeMode="CanMinimize" AllowDrop="True" UseLayoutRounding="True">
+<Window.Resources>
+<Style TargetType="Button"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Background" Value="{DynamicResource Button}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="15"/><Setter Property="Height" Value="46"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".84"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".6"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".46"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="ComboBoxItem">
+ <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+ <Setter Property="Cursor" Value="Hand"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+  <Border Name="Row" Background="Transparent" Margin="0,1" Padding="12,10" CornerRadius="8">
+   <DockPanel><Path Name="Tick" DockPanel.Dock="Right" Stroke="{DynamicResource Accent}" Visibility="Hidden" StrokeThickness="2" Data="M0,6 L5,11 15,0" VerticalAlignment="Center"/>
+   <TextBlock Text="{Binding Content,RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,10,0" TextTrimming="CharacterEllipsis"/></DockPanel>
+  </Border>
+  <ControlTemplate.Triggers>
+   <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Selected}"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+   <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+  </ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+</Style>
+</Window.Resources>
+<Viewbox StretchDirection="DownOnly"><Grid Width="830" Height="584">
+<Grid.Background><RadialGradientBrush Center=".85,.3" RadiusX=".72" RadiusY=".83" GradientOrigin=".85,.3"><GradientStop Color="{DynamicResource GlowColor}"/><GradientStop Color="{DynamicResource CanvasColor}" Offset="1"/></RadialGradientBrush></Grid.Background>
+<Grid Margin="32,24,32,20">
+<Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="360"/><RowDefinition/><RowDefinition Height="26"/></Grid.RowDefinitions>
+<DockPanel VerticalAlignment="Top"><Border Background="#75EFD1" Width="42" Height="42" CornerRadius="13"><Path Stroke="#102335" StrokeThickness="3" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round" Data="M7,17 L21,9 35,17 21,25 Z M7,25 L21,33 35,25"/></Border><TextBlock Text="AirDisk" FontSize="26" FontWeight="Bold" Margin="12,1,0,0"/><Button Name="Theme" DockPanel.Dock="Right" Height="36" Width="140" Margin="14,0,0,0" FontSize="14" AutomationProperties.Name="Переключить тему"/><Border Background="{DynamicResource BadgeBg}" CornerRadius="16" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="16,8"><TextBlock Name="Badge" Width="92" TextAlignment="Center" Foreground="{DynamicResource Accent}" FontSize="12" FontWeight="Bold" Text="●   WI-FI"/></Border></DockPanel>
+<Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="398"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Grid Margin="0,10,26,17"><StackPanel>
+<TextBlock Name="Section" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Accent}" Text="01    /    ПОДКЛЮЧЕНИЕ"/>
+<TextBlock Name="Title" FontSize="32" FontWeight="SemiBold" Margin="0,9,0,14" TextWrapping="Wrap" Text="Подключи телефон"/>
+<TextBlock Name="Hint" FontSize="16" LineHeight="24" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+</StackPanel>
+<StackPanel VerticalAlignment="Bottom">
+<TextBlock Name="Label" Foreground="{DynamicResource Label}" FontSize="13" Margin="0,0,0,9" Text="Сеть компьютера"/>
+<ComboBox Name="Net" FontSize="15" Height="46" Foreground="{DynamicResource Ink}">
+<ComboBox.Template><ControlTemplate TargetType="ComboBox"><Grid>
+<ToggleButton Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+<ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="{DynamicResource Surface}" CornerRadius="12" BorderBrush="{DynamicResource Line}" BorderThickness="1"><Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0" Stroke="{DynamicResource Accent}" StrokeThickness="2" Data="M0,0 L6,6 12,0"/></Border></ControlTemplate></ToggleButton.Template>
+</ToggleButton><TextBlock IsHitTestVisible="False" Margin="17,0,44,0" VerticalAlignment="Center" Foreground="{DynamicResource Ink}" TextTrimming="CharacterEllipsis" Text="{TemplateBinding Text}"/>
+<Popup Name="PART_Popup" VerticalOffset="4" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False"><Border Width="372" CornerRadius="12" Background="{DynamicResource PopupBg}" BorderThickness="1" BorderBrush="{DynamicResource Line}" Padding="5">
+<ScrollViewer MaxHeight="190" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+<ScrollViewer.Resources>
+<Style TargetType="ScrollBar">
+<Setter Property="Width" Value="10"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+<Track Name="PART_Track" IsDirectionReversed="True">
+<Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{DynamicResource Label}" CornerRadius="4" Margin="2,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+</Track></ControlTemplate></Setter.Value></Setter>
+</Style></ScrollViewer.Resources>
+<ItemsPresenter/></ScrollViewer></Border></Popup>
+</Grid></ControlTemplate></ComboBox.Template></ComboBox>
+<Button Name="Open" Content="Открыть диск телефона" Visibility="Collapsed"/>
+<Button Name="Folder" Background="{DynamicResource Button}" Margin="0,10,0,0"><StackPanel Orientation="Horizontal"><Path Stroke="{DynamicResource Accent}" StrokeThickness="1.7" StrokeLineJoin="Round" Data="M1,3 H9 L12,6 H22 V19 H1 Z M2,9 H21" Margin="0,0,12,0"/><TextBlock Text="Загрузки  /  AirDisk"/></StackPanel></Button>
+</StackPanel></Grid>
+<Border Grid.Column="1" Background="{DynamicResource Card}" CornerRadius="27" BorderBrush="{DynamicResource Line}" BorderThickness="1" Margin="9,0,0,14">
+<Grid>
+<Border Name="QRCard" Width="246" Height="246" VerticalAlignment="Top" Margin="0,21,0,0" Background="White" CornerRadius="19"><Image Name="QR" Margin="8" RenderOptions.BitmapScalingMode="NearestNeighbor"/></Border>
+<Border Name="Drop" Visibility="Collapsed" CornerRadius="25" Background="{DynamicResource DropBg}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+<StackPanel VerticalAlignment="Center">
+<Grid Width="80" Height="80"><Ellipse Fill="{DynamicResource BadgeBg}"/><Path Stroke="{DynamicResource Accent}" StrokeThickness="3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M40,49 V21 M27,34 L40,21 53,34 M21,45 V58 H59 V45"/></Grid>
+<TextBlock Text="Перетащи файлы сюда" FontWeight="SemiBold" HorizontalAlignment="Center" FontSize="22" Margin="0,17,0,0"/>
+<TextBlock Name="Space" Foreground="{DynamicResource Muted}" Margin="0,9,0,23" FontSize="14" HorizontalAlignment="Center"/>
+<Button Name="Send" Content="Выбрать файлы" Width="246" Background="#75EFD1" Foreground="#0B1920"/>
+</StackPanel></Border>
+<Button Name="Reset" VerticalAlignment="Bottom" Margin="0,0,0,10" Width="218" Background="Transparent" Foreground="{DynamicResource Accent}" Content="Новый код"/>
+</Grid></Border></Grid>
+<Border Grid.Row="2" CornerRadius="16" Background="{DynamicResource StatusBg}" Padding="17,12" Margin="0,4,0,4"><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="43"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Path Stroke="{DynamicResource Accent}" StrokeThickness="2" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="4,0" Data="M12,1 L22,5 V13 Q21,21 12,25 Q3,21 2,13 V5 Z M7,12 L11,16 17,9"/>
+<StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Name="State" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource Muted}" MaxHeight="42"/>
+<ProgressBar Name="Bar" Height="5" Margin="0,9,0,0" Visibility="Collapsed" BorderThickness="0" Background="{DynamicResource Track}" Foreground="{DynamicResource Accent}"/>
+</StackPanel></Grid></Border>
+<Button Name="About" Grid.Row="3" HorizontalAlignment="Center" Height="25" FontSize="11" Foreground="{DynamicResource Muted}" Background="Transparent" Content="WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos   ·   github.com/winfsp/winfsp ↗"/>
+</Grid></Grid></Viewbox></Window>

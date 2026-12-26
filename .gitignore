@@ -1,0 +1,16 @@
+/.tools/
+/target/
+/dist/
+*.jks
+*.keystore
+*.log
+*.p12
+*.pfx
+*.dpapi
+*.apk
+*.exe
+*.idsig
+.env*
+local.properties
+.gradle/
+.idea/
